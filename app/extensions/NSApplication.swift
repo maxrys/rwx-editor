@@ -4,7 +4,7 @@
 /* ############################################################# */
 
 import os
-import SwiftUI
+import AppKit
 
 extension NSApplication {
 

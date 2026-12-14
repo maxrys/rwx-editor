@@ -19,7 +19,8 @@ struct MainScene: View {
         .environment(\.layoutDirection, .leftToRight)
         .windowChamelionBackground(
             windowID: ThisApp.WINDOW_MAIN_ID,
-            backgroundTint: .white.opacity(0.8)
+            backgroundTint: .white.opacity(0.8),
+            material: .regular
         )
     }
 

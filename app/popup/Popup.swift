@@ -88,7 +88,8 @@ struct Popup: View {
         }
         .windowChamelionBackground(
             windowID: self.windowID,
-            backgroundTint: .white.opacity(0.9)
+            backgroundTint: .white.opacity(0.9),
+            material: .regular
         )
     }
 
@@ -142,7 +143,11 @@ struct Popup: View {
             NSLocalizedString("open settings", comment: ""),
             colorStyle: .common,
             fixedColorScheme: .light
-        ) { ThisApp.appDelegate.showWindowMain() }
+        ) {
+            Task { @MainActor in
+                ThisApp.appDelegate.showWindowMain()
+            }
+        }
     }
 
     @ViewBuilder static public func StaticMessage(_ title: String, _ description: String? = nil) -> some View {

@@ -6,17 +6,21 @@
 import SwiftUI
 
 public enum Flexibility {
+
     case none
     case size(CGFloat)
     case infinity
+
 }
 
 public enum KeyEquivalentPolyfill: String {
+
     case upArrow    = "\u{f700}"
     case downArrow  = "\u{f701}"
     case leftArrow  = "\u{f702}"
     case rightArrow = "\u{f703}"
     case `return`   = "\u{000d}"
+
 }
 
 extension View {
@@ -43,13 +47,9 @@ extension View {
 
     @ViewBuilder func pointerStyleLinkPolyfill(_ isEnabled: Bool = true) -> some View {
         if (isEnabled) {
-            if #available(macOS 15.0, *) {
-                self.pointerStyle(.link)
-            } else {
-                self.onHover { isInView in
-                    if (isInView) { NSCursor.pointingHand.push() }
-                    else          { NSCursor.pop() }
-                }
+            self.onHover { isInView in
+                if (isInView) { NSCursor.pointingHand.push() }
+                else          { NSCursor.pop() }
             }
         } else {
             self
@@ -96,7 +96,11 @@ extension View {
                     press.characters.contains("a")) { action() }
                 return .handled
             }
-        } else { self }
+        } else {
+            modifier(SelectAllShortcutModifier(
+                action: action
+            ))
+        }
     }
 
     @ViewBuilder func onAppBecomeBackground(_ action: @escaping () -> Void) -> some View {
@@ -141,29 +145,71 @@ extension View {
 
 }
 
+private struct SelectAllShortcutModifier: ViewModifier {
+
+    let action: () -> Void
+
+    func body(content: Content) -> some View {
+        content.overlay (
+            Button(action: action) { Text("Select All") }
+                .keyboardShortcut("a", modifiers: .command)
+                .hidden()
+                .accessibilityHidden(true)
+                .frame(width: 0, height: 0)
+        )
+    }
+
+}
+
+
+
+/* ################################# */
+/* ### windowChamelionBackground ### */
+/* ################################# */
+
+enum MaterialPolyfill {
+
+    case regular
+    case thick
+    case thin
+    case ultraThin
+    case ultraThick
+
+    @available(macOS 12.0, *) public var origin: Material {
+        switch self {
+            case .regular: .regularMaterial
+            case .thick: .thickMaterial
+            case .thin: .thinMaterial
+            case .ultraThin: .ultraThinMaterial
+            case .ultraThick: .ultraThickMaterial
+        }
+    }
+
+}
+
 extension View {
 
     @ViewBuilder func windowChamelionBackground(
-        windowID                   : String? = nil,
-        backgroundTint             : Color = .NS[\.windowBackgroundColor].opacity(0.7),
-        backgroundTintDark         : Color = .NS[\.windowBackgroundColor].opacity(0.7),
-        backgroundColorFallback    : Color = .NS[\.windowBackgroundColor],
-        backgroundColorDarkFallback: Color = .NS[\.windowBackgroundColor],
-        isIgnoreSafeArea: Bool = true
+        windowID          : String? = nil,
+        isIgnoreSafeArea  : Bool = true,
+        backgroundTint    : Color = .NS[.windowBackgroundColor],
+        backgroundTintDark: Color = .NS[.windowBackgroundColor],
+        opacity           : Double = 0.7,
+        opacityDark       : Double = 0.7,
+        material          : MaterialPolyfill = .ultraThin
     ) -> some View {
-        self.ignoresSafeArea(
-                isIgnore: isIgnoreSafeArea
-            )
+        self.ignoresSafeArea(isIgnore: isIgnoreSafeArea)
             .background(
                 ChamelionBackground(
-                    backgroundTint             : backgroundTint,
-                    backgroundTintDark         : backgroundTintDark,
-                    backgroundColorFallback    : backgroundColorFallback,
-                    backgroundColorDarkFallback: backgroundColorDarkFallback
+                    backgroundTint             : backgroundTint    .opacity(opacity),
+                    backgroundTintDark         : backgroundTintDark.opacity(opacityDark),
+                    backgroundColorFallback    : backgroundTint,
+                    backgroundColorDarkFallback: backgroundTintDark,
+                    material                   : material
                 )
             )
             .onAppear {
-                if let windowID, let window = NSWindow.get(windowID) {
+                if let windowID = windowID, let window = NSWindow.get(windowID) {
                     window.backgroundColor = .clear
                     window.alphaValue = 1.0
                 }
@@ -180,12 +226,13 @@ struct ChamelionBackground: View {
     let backgroundTintDark: Color
     let backgroundColorFallback: Color
     let backgroundColorDarkFallback: Color
+    let material: MaterialPolyfill
 
     public var body: some View {
         if #available(macOS 12.0, *) {
             if (self.colorScheme == .dark)
-                 { Rectangle().fill(.ultraThinMaterial).overlayPolyfill { self.backgroundTintDark } }
-            else { Rectangle().fill(.ultraThinMaterial).overlayPolyfill { self.backgroundTint     } }
+                 { Rectangle().fill(material.origin).overlayPolyfill { self.backgroundTintDark } }
+            else { Rectangle().fill(material.origin).overlayPolyfill { self.backgroundTint     } }
         } else {
             if (self.colorScheme == .dark)
                  { self.backgroundColorDarkFallback }

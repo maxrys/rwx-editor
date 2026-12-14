@@ -7,6 +7,12 @@ import AppKit
 
 extension NSMenu {
 
+    @objc func showWindowAbout() {
+        AboutView.showWindowAbout(
+            ThisApp.appDelegate
+        )
+    }
+
     static public var main: Self {
 
         let result = Self(
@@ -17,11 +23,11 @@ extension NSMenu {
 
         let appMenu = Self()
 
-        appMenu.addItem(
+        let aboutItem = appMenu.addItem(
             withTitle: String(format: NSLocalizedString("About %@" , comment: ""), NSApplication.appNameLocalized),
-            action: #selector(ThisApp.appDelegate.showWindowAbout),
-            keyEquivalent: ""
-        )
+            action: #selector(self.showWindowAbout),
+            keyEquivalent: "")
+        aboutItem.target = appMenu
 
         appMenu.addItem(
             NSMenuItem.separator()

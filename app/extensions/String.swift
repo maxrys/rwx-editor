@@ -3,9 +3,13 @@
 /* ### Copyright © 2026 Maxim Rysevets. All rights reserved. ### */
 /* ############################################################# */
 
-import SwiftUI
+import Foundation
 
 extension String {
+
+    var percentDecode: String {
+        self.removingPercentEncoding ?? self
+    }
 
     func toWidth(_ width: UInt) -> String {
         self.padding(toLength: Int(width), withPad: " ", startingAt: 0)
@@ -17,10 +21,6 @@ extension String {
 
     func trimSuffix(_ suffix: String) -> String {
         self.hasSuffix(suffix) ? String(self.dropLast(suffix.count)) : self
-    }
-
-    var percentDecode: String {
-        self.removingPercentEncoding ?? self
     }
 
 }
