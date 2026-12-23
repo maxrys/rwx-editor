@@ -23,11 +23,7 @@ final public class BookmarksModel: NSManagedObject {
     @NSManaged var data: Data
     @NSManaged var createdAt: Int64
 
-    convenience init() {
-        self.init(context: Storage.context)
-    }
-
-    static func searchValid(_ url: URL) -> BookmarksFetchItem? {
+    @MainActor static func searchValid(_ url: URL) -> BookmarksFetchItem? {
         do {
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
             request.fetchLimit = Int.max
@@ -49,7 +45,7 @@ final public class BookmarksModel: NSManagedObject {
         }
     }
 
-    static func selectAll(
+    @MainActor static func selectAll(
         orderBy: String = #keyPath(SELF.path),
         ascending: Bool = true
     ) -> [BookmarksFetchItem] {
@@ -70,8 +66,8 @@ final public class BookmarksModel: NSManagedObject {
         }
     }
 
-    static func insert(path: String, data: Data) -> ExecuteResult {
-        let newObject = SELF()
+    @MainActor static func insert(path: String, data: Data) -> ExecuteResult {
+        let newObject = SELF(context: Storage.context)
             newObject.path = path
             newObject.data = data
             newObject.createdAt = Int64(Date.timestamp)
@@ -85,7 +81,7 @@ final public class BookmarksModel: NSManagedObject {
         }
     }
 
-    static func delete(_ paths: [String]) -> ExecuteResult {
+    @MainActor static func delete(_ paths: [String]) -> ExecuteResult {
         do {
             let request = NSFetchRequest<NSFetchRequestResult>(entityName: SELF.stringName)
             request.predicate = NSPredicate(format: "path IN %@", paths)
@@ -108,7 +104,7 @@ final public class BookmarksModel: NSManagedObject {
         }
     }
 
-    static func dump() {
+    @MainActor static func dump() {
         #if DEBUG
             let items = SELF.selectAll()
             if (!items.isEmpty) {
