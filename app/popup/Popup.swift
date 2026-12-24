@@ -88,7 +88,6 @@ struct Popup: View {
         }
         .windowChamelionBackground(
             windowID: self.windowID,
-            backgroundTint: .white.opacity(0.9),
             material: .regular
         )
     }

@@ -41,7 +41,7 @@ import SwiftUI
         if let windowMain = NSWindow.customWindows[Self.WINDOW_MAIN_ID] {
             windowMain.show()
         } else {
-            _ = NSWindow.makeNewOrShowExisting(
+            NSWindow.makeNewOrShowExisting(
                 ID   : Self.WINDOW_MAIN_ID,
                 title: Self.WINDOW_MAIN_TITLE_LOCALIZED,
                 size: CGSize(width: 700, height: 500),
@@ -62,7 +62,7 @@ import SwiftUI
         if let windowPopup = NSWindow.customWindows[ID] {
             windowPopup.show()
         } else {
-            _ = NSWindow.makeNewOrShowExisting(
+            NSWindow.makeNewOrShowExisting(
                 ID: ID,
                 title: Self.WINDOW_POPUP_TITLE_LOCALIZED,
                 styleMask: [.titled, .closable],
