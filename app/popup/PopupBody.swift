@@ -114,24 +114,14 @@ struct PopupBody: View {
     }
 
     private func ownersReload() {
-        DispatchQueue.global(qos: .utility).async {
-            let newItems = ODQuery.users().reduce(into: [String: String](), { result, value in
-                result[value.name] = value.name
-            })
-            DispatchQueue.main.async {
-                self.owners = newItems
-            }
+        self.owners = Process.systemUsers().reduce(into: [String: String]()) { result, value in
+            result[value] = value
         }
     }
 
     private func groupsReload() {
-        DispatchQueue.global(qos: .utility).async {
-            let newItems = ODQuery.groups().reduce(into: [String: String](), { result, value in
-                result[value.name] = value.name
-            })
-            DispatchQueue.main.async {
-                self.groups = newItems
-            }
+        self.groups = Process.systemGroups().reduce(into: [String: String]()) { result, value in
+            result[value] = value
         }
     }
 
