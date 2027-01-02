@@ -110,7 +110,7 @@ struct PopupHead: View {
             let tableCells = self.tableCells
 
             TableCustom(
-                selected: Binding.constant([]),
+                selection: .none,
                 isVisibleHeader: false,
                 isFocusable: false,
                 isScrollable: false,
@@ -190,10 +190,6 @@ struct PopupHead_Previews: PreviewProvider {
             let Delimiter = Rectangle().fill(Color.black).frame(height: 20)
             PopupHead().environmentObject(PopupState(URL(fileURLWithPath: "/private/etc/"     ))!); Delimiter /* directory */
             PopupHead().environmentObject(PopupState(URL(fileURLWithPath: "/private/etc/hosts"))!)            /* file */
-        }
-        .frame(width: Popup.FRAME_WIDTH)
-        .windowChamelionBackground(
-            backgroundTint: .white.opacity(0.9)
-        )
+        }.frame(width: Popup.FRAME_WIDTH)
     }
 }

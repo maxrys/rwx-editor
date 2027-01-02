@@ -17,7 +17,7 @@ final class BookmarksState: ObservableObject {
     }
 
     @Published public private(set) var items: [BookmarksFetchItem] = []
-    @Published public var selectedRows: Set<Int> = []
+    @Published public var selectedRows: Set<UInt> = []
 
     public var selectedRowsToPaths: [String] {
         self.selectedRows.compactMap { index in
@@ -60,7 +60,7 @@ final class BookmarksState: ObservableObject {
         }
     }
 
-    func insert(items: [(path: String, data: Data)]) -> Bool {
+    @discardableResult func insert(items: [(path: String, data: Data)]) -> Bool {
         defer { self.reload() }
         return items.reduce(into: true) { result, item in
             switch BookmarksModel.delete([item.path]) {

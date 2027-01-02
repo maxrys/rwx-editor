@@ -23,7 +23,7 @@ extension NSWindow {
         return nil
     }
 
-    static func makeNewOrShowExisting<Content: View>(
+    @discardableResult static func makeNewOrShowExisting<Content: View>(
         ID: String,
         title: String,
         styleMask: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable],
@@ -77,7 +77,7 @@ extension NSWindow {
         if let window = Self.get(ID) {
             if (window.isVisible) {
                 let steps: UInt = 10
-                _ = Timer.Custom(
+                Timer.Custom(
                     repeats: .count(steps),
                     delay: 0.01,
                     onTick: { timer in

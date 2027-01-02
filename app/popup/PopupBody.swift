@@ -156,10 +156,6 @@ struct PopupBody_Previews: PreviewProvider {
             let Delimiter = Rectangle().fill(Color.black).frame(height: 20)
             PopupBody().environmentObject(PopupState(URL(fileURLWithPath: "/private/etc/"     ))!); Delimiter /* directory */
             PopupBody().environmentObject(PopupState(URL(fileURLWithPath: "/private/etc/hosts"))!)            /* file */
-        }
-        .frame(width: MainScene.FRAME_WIDTH)
-        .windowChamelionBackground(
-            backgroundTint: .white.opacity(0.9)
-        )
+        }.frame(width: MainScene.FRAME_WIDTH)
     }
 }

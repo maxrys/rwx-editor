@@ -17,7 +17,7 @@ struct Bookmarks: View {
                 .opacity(0.8)
 
             TableCustom(
-                selected: self.bookmarksState.getBinding(\.selectedRows),
+                selection: .multiple(self.bookmarksState.getBinding(\.selectedRows)),
                 windowID: ThisApp.WINDOW_MAIN_ID,
                 bodyCellPadding: .init(top: 6, leading: 8, bottom: 6, trailing: 8),
                 head: {
@@ -83,7 +83,7 @@ struct Bookmarks: View {
             return
         }
 
-        _ = self.bookmarksState.insert(
+        self.bookmarksState.insert(
             items: openPanel.urls.reduce(into: [(path: String, data: Data)]()) { result, url in
                 if let bookmark = BookmarkValue(from: url) {
                     if bookmark.startAccessing() {

@@ -66,7 +66,7 @@ final public class BookmarksModel: NSManagedObject {
         }
     }
 
-    @MainActor static func insert(path: String, data: Data) -> ExecuteResult {
+    @MainActor @discardableResult static func insert(path: String, data: Data) -> ExecuteResult {
         let newObject = SELF(context: Storage.context)
             newObject.path = path
             newObject.data = data
@@ -81,7 +81,7 @@ final public class BookmarksModel: NSManagedObject {
         }
     }
 
-    @MainActor static func delete(_ paths: [String]) -> ExecuteResult {
+    @MainActor @discardableResult static func delete(_ paths: [String]) -> ExecuteResult {
         do {
             let request = NSFetchRequest<NSFetchRequestResult>(entityName: SELF.stringName)
             request.predicate = NSPredicate(format: "path IN %@", paths)

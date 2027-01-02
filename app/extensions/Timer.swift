@@ -28,7 +28,7 @@ extension Timer {
             self.timer == nil
         }
 
-        init(
+        @discardableResult init(
             tag: UInt = 0,
             immediately: Bool = true,
             repeats: Repeats,
